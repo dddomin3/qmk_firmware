@@ -16,13 +16,15 @@
 
 #include QMK_KEYBOARD_H
 
-enum planck_layers { _MAC, _WINDOWS, _LOWER, _RAISE, _PLOVER, _ADJUST, _MACNAV, _WINNAV, _NUM };
+enum planck_layers { _MAC, _WINDOWS, _LOWER, _RAISE, _PLOVER, _ADJUST, _MACNAV, _WINNAV, _NUM, _FFXI, _FFXI_HOT };
 
 enum planck_keycodes { MAC = SAFE_RANGE, WINDOWS, EXT_PLV, PLOVER };
 
 #define LOWER LT(_LOWER, KC_SPC)
 #define RAISE LT(_RAISE, KC_ENT)
 #define NUM   TT(_NUM)
+#define FFXI  TG(_FFXI)
+#define HOT   MO(_FFXI_HOT)
 // Mac Keys
 #define MUPWRD  A(KC_UP)
 #define MDWNWRD A(KC_DOWN)
@@ -119,7 +121,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  * ,-----------------------------------------------------------------------------------.
  * |      | Reset|Debug | RGB  |RGBMOD| HUE+ | HUE- | SAT+ | SAT- |BRGTH+|BRGTH-|  Del |
  * |------+------+------+------+------+------+------+------+------+------+------+------|
- * |      |      |MUSmod|Aud on|Audoff| Mac  |Window|Plain |Breath|RAINBW|Swirl|      |
+ * |      |      |MUSmod|Aud on|Audoff| Mac  |Window| FFXI |Breath|RAINBW|Swirl|      |
  * |------+------+------+------+------+------+------+------+------+------+------+------|
  * |      |Voice-|Voice+|Mus on|Musoff|MIDIon|MIDIof|      |      |Speed+|Speed-|      |
  * |------+------+------+------+------+------+------+------+------+------+------+------|
@@ -128,7 +130,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
  */
 [_ADJUST] = LAYOUT_planck_grid(
     _______, QK_BOOT, DB_TOGG, RGB_TOG, RGB_MOD, RGB_HUI, RGB_HUD, RGB_SAI, RGB_SAD, RGB_VAI, RGB_VAD , KC_DEL ,
-    _______, EE_CLR,  MU_NEXT, AU_ON,   AU_OFF ,  MAC   , WINDOWS, RGB_M_P, RGB_M_B, RGB_M_R, RGB_M_SW, _______,
+    _______, EE_CLR,  MU_NEXT, AU_ON,   AU_OFF ,  MAC   , WINDOWS, FFXI   , RGB_M_B, RGB_M_R, RGB_M_SW, _______,
     _______, AU_PREV, AU_NEXT, MU_ON,   MU_OFF ,  MI_ON , MI_OFF , _______, _______, RGB_SPI, RGB_SPD , _______,
     _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______ , _______
 ),
@@ -206,6 +208,34 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     XXXXXXX, KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,    KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_LBRC,
     XXXXXXX, KC_A,    KC_S,    KC_D,    KC_F,    KC_G,    KC_H,    KC_J,    KC_K,    KC_L,    KC_SCLN, KC_QUOT,
     EXT_PLV, XXXXXXX, XXXXXXX, KC_C,    KC_V,    XXXXXXX, XXXXXXX, KC_N,    KC_M,    XXXXXXX, XXXXXXX, XXXXXXX
+),
+
+/* FFXI
+ * Transparent over the normal Mac/Windows layer. WASD, IJKL, ZXCV, and
+ * all physical modifiers retain their normal behavior. The outer bottom
+ * keys toggle the FFXI overlay and hold the four-row XIVHotbar layer.
+ */
+[_FFXI] = LAYOUT_planck_grid(
+    _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+    _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+    _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+    FFXI   , _______, _______, _______, _______, _______, _______, RAISE,   _______, _______, _______, HOT
+),
+
+/* FFXI HOT
+ * Columns 1-10 mirror XIVHotbar's four battle rows and produce the exact
+ * key combinations consumed by addons/xivhotbar/data/keybinds.lua.
+ *
+ * |   1  |   2  | ... |   9  |   0  |
+ * | C-1  | C-2  | ... | C-9  | C-0  |
+ * | S-1  | S-2  | ... | S-9  | S-0  |
+ * | A-1  | A-2  | ... | A-9  | A-0  |
+ */
+[_FFXI_HOT] = LAYOUT_planck_grid(
+    _______, KC_1   , KC_2   , KC_3   , KC_4   , KC_5   , KC_6   , KC_7   , KC_8   , KC_9   , KC_0   , _______,
+    _______, C(KC_1), C(KC_2), C(KC_3), C(KC_4), C(KC_5), C(KC_6), C(KC_7), C(KC_8), C(KC_9), C(KC_0), _______,
+    _______, S(KC_1), S(KC_2), S(KC_3), S(KC_4), S(KC_5), S(KC_6), S(KC_7), S(KC_8), S(KC_9), S(KC_0), _______,
+    _______, A(KC_1), A(KC_2), A(KC_3), A(KC_4), A(KC_5), A(KC_6), A(KC_7), A(KC_8), A(KC_9), A(KC_0), _______
 )
 };
 /* clang-format on */
